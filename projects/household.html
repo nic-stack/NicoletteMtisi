@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which U.S. households are financially stretched · Nicolette Mtisi</title>
+<meta name="description" content="About a third of U.S. households spend more than 30% of their income on housing, and more than half of renters. Renters, households with one or no earner, and people living alone are the most squeezed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="mono" href="../index.html">NM</a>
+    <a class="link" href="../index.html#projects">Projects</a>
+    <a class="link" href="../index.html#contact">Contact</a>
+    <a class="btn solid" href="../assets/Resume.pdf">Resume ↓</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <p class="eyebrow">Case study · Household finance · 2026</p>
+    <h1>Which U.S. households are financially stretched</h1>
+    <p class="dek">About a third of U.S. households spend more than 30% of their income on housing, and more than half of renters. Renters, households with one or no earner, and people living alone are the most squeezed.</p>
+    <div class="tags"><span>SQL</span><span>DuckDB</span><span>Python</span><span>pandas</span><span>Survey statistics</span></div>
+    <div class="cta">
+      <a class="btn solid" href="https://github.com/nic-stack/household-financial-strain-2023">Code on GitHub →</a>
+      </div>
+
+    <div class="tiles"><div class="tile"><b>32.1%</b><span>of U.S. households are cost burdened (42.2 million)</span></div><div class="tile"><b>53.5%</b><span>of renters, against 21.3% of owners</span></div><div class="tile"><b>15.5%</b><span>are severely burdened, paying over half their income</span></div><div class="tile"><b>12.5M</b><span>renter households pay more than half their income for housing</span></div></div>
+
+    <a class="hero-shot" href="https://github.com/nic-stack/household-financial-strain-2023"><img src="../assets/img/household/burden_by_group.png" alt="Chart of housing cost burden by income, housing, earners, household type and age"></a>
+    <p class="caption">Share of households that are cost burdened, by group. Bars are 95% intervals; gold = above the national rate of 32%.</p>
+  </div>
+
+  <div class="read">
+    <section>
+      <h2><small>The question</small>Who is squeezed by housing costs?</h2>
+      <p>Which U.S. households spend so much on housing that the rest of their budget is squeezed, and what do they have in common?</p>
+      <div class="define"><b>Cost burdened</b> means housing takes more than 30% of before-tax income; <b>severely burdened</b>, more than 50%. These are the standard U.S. Department of Housing and Urban Development definitions.</div>
+    </section>
+<section>
+      <h2><small>The approach</small>Weighted estimates, computed twice</h2>
+      <div class="steps"><div><b>1 · Build</b><p>Combine four BLS files into one row per interview, with housing costs following the HUD definition.</p></div><div><b>2 · Estimate</b><p>Weighted shares in SQL, with 95% intervals from the survey&#x27;s 44 replicate weights.</p></div><div><b>3 · Cross-check</b><p>Compute every figure again in pandas. The run stops if the two disagree.</p></div></div>
+    </section>
+<section>
+      <h2><small>What this shows</small>Renters, single earners and people living alone</h2>
+      <ol class="findings" style="counter-reset: f 0"><li><b>Income matters most:</b><span>61% of the lowest-income fifth are burdened, against 3% of the highest.</span></li><li><b>Renters are most exposed:</b><span>54% of renters, 26% of owners with a mortgage and 15% of owners without one.</span></li><li><b>Earners and living alone:</b><span>50% of households with no earner and 49% of people living alone, against 16% with two or more earners.</span></li><li><b>The extra cost comes out of everything else.</b><span>Severely burdened renters put 44% of their spending into rent and utilities, against 29% for other renters, while their food share stays about the same.</span></li></ol>
+      <figure><img src="../assets/img/household/spending.png" alt="Chart comparing how severely burdened renters and other renters spend their money"><figcaption>Share of spending by category. The unlabeled segment is healthcare (5% and 6%).</figcaption></figure>
+    </section>
+<section>
+      <h2><small>Recommendation</small>Where help and analysis should focus</h2>
+      <div class="recs"><div class="rec"><span>A</span><h3>Target housing help at renters</h3><p>12.5 million renter households pay more than half their income for housing.</p></div><div class="rec"><span>B</span><h3>Use simple screening questions</h3><p>&quot;How many earners live here?&quot; and &quot;Do you live alone?&quot; separate high-risk households from low-risk ones, and are easier to collect than income.</p></div><div class="rec"><span>C</span><h3>Don&#x27;t overlook older adults</h3><p>22% of households aged 75 and over are severely burdened, the highest of any age group.</p></div></div>
+    </section>
+<section>
+      <h2><small>How I checked it</small>Numbers you can trust, and their limits</h2>
+      <ul class="check"><li>Average income matches BLS&#x27;s published figure within 0.6%, and the household count within 0.01%.</li><li>The 2023 American Community Survey finds 42.9 million burdened households; this finds 42.2 million.</li><li>Every share has a 95% interval from the survey&#x27;s replicate weights.</li><li>SQL and pandas agree on every figure, and reruns give byte-identical output.</li></ul>
+      <ul class="check limits"><li>Owner insurance is bundled with repairs in this file, so owners appear as a range.</li><li>It shows who is burdened, not why: it&#x27;s descriptive, not causal.</li><li>I also tested &quot;spent more than after-tax income&quot; and rejected it: it mostly picked up retirees spending savings.</li></ul>
+    </section>
+  </div>
+
+  <div class="next">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <span class="muted">Next project</span>
+    <a class="big" href="social.html">What works on Instagram, LinkedIn and Facebook →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Nicolette Mtisi</span><span>Jersey City, NJ</span></div></footer>
+</body>
+</html>

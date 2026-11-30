@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What works on Instagram, LinkedIn and Facebook · Nicolette Mtisi</title>
+<meta name="description" content="The same post reaches more people on Instagram but earns more interaction on LinkedIn, and a 75% Instagram &quot;drop&quot; was likely ads ending, not weaker content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="mono" href="../index.html">NM</a>
+    <a class="link" href="../index.html#projects">Projects</a>
+    <a class="link" href="../index.html#contact">Contact</a>
+    <a class="btn solid" href="../assets/Resume.pdf">Resume ↓</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <p class="eyebrow">Case study · Marketing analytics · 2026</p>
+    <h1>What works on Instagram, LinkedIn and Facebook</h1>
+    <p class="dek">The same post reaches more people on Instagram but earns more interaction on LinkedIn, and a 75% Instagram &quot;drop&quot; was likely ads ending, not weaker content.</p>
+    <div class="tags"><span>Python</span><span>pandas</span><span>SciPy</span><span>Statistical tests</span><span>Chart.js</span></div>
+    <div class="cta">
+      <a class="btn solid" href="https://nic-stack.github.io/social-media-analysis/">Interactive dashboard →</a>
+      <a class="btn" href="https://github.com/nic-stack/social-media-analysis">Code on GitHub</a>
+      </div>
+
+    <div class="tiles"><div class="tile"><b>1,053</b><span>organic feed posts from accounts I managed, Jan 2025 – Oct 2026</span></div><div class="tile"><b>212</b><span>posts published to both Instagram and LinkedIn, compared directly</span></div><div class="tile"><b>86%</b><span>of matched posts had a higher interaction rate on LinkedIn</span></div><div class="tile"><b>−10%</b><span>change in reach per post while profile impressions fell 75%</span></div></div>
+
+    <a class="hero-shot light" href="https://nic-stack.github.io/social-media-analysis/"><img src="../assets/img/social/platform_comparison.png" alt="Chart comparing posts, reach and interaction on Instagram, LinkedIn and Facebook"></a>
+    <p class="caption">Platform comparison. The brand name and raw data are kept private; the dashboard is anonymized.</p>
+  </div>
+
+  <div class="read">
+    <section>
+      <h2><small>The question</small>What should we post, where and when?</h2>
+      <p>The same content was going out on three platforms, but nobody could say what was working or where. Then Instagram impressions dropped sharply, and it looked as if the content was failing.</p>
+      <p>I answered four questions using only the scheduling tool's exports: how each platform performs, how the same post compares across platforms, which topics, formats and times work, and why Instagram fell.</p>
+    </section>
+<section>
+      <h2><small>The data</small>Cleaning before counting</h2>
+      <p>The export had 3,252 records. Profiling them first turned up problems that would have distorted the results:</p>
+      <table><tr><th>Problem</th><th>What I did</th></tr><tr><td>66% of records were Stories</td><td>Analyzed separately</td></tr><tr><td>47 ad versions never shown on the page</td><td>Removed</td></tr><tr><td>One LinkedIn post with ~300,000 impressions (median 1,042)</td><td>Used medians</td></tr><tr><td>Clicks were ~83% of LinkedIn &quot;engagement&quot;</td><td>Built a comparable interaction measure</td></tr><tr><td>Posts under 14 days old</td><td>Removed: results still coming in</td></tr></table>
+      <p>That left 1,053 organic feed posts.</p>
+    </section>
+<section>
+      <h2><small>The approach</small>Compare like with like</h2>
+      <div class="steps"><div><b>1 · Match</b><p>Pair the same content across platforms using the scheduler&#x27;s shared ID, so the difference reflects the platform, not the post.</p></div><div><b>2 · Classify</b><p>Tag topics with keyword rules on each caption&#x27;s opening line, checked by hand; 91% matched a high-confidence rule.</p></div><div><b>3 · Test</b><p>Medians for skewed data, Wilcoxon signed-rank for matched pairs, and Kruskal-Wallis for topics, formats and days.</p></div></div>
+    </section>
+<section>
+      <h2><small>What this shows</small>Reach on Instagram, conversation on LinkedIn</h2>
+      <figure class=light><img src="../assets/img/social/same_post_comparison.png" alt="Chart comparing the same posts on Instagram and LinkedIn"><figcaption>The same 212 posts on Instagram and LinkedIn.</figcaption></figure>
+      <ol class="findings" style="counter-reset: f 0"><li><b>The same post reaches more people on Instagram but earns more interaction on LinkedIn.</b><span>Instagram had more impressions 75% of the time; LinkedIn had a higher interaction rate 86% of the time (p &lt; 0.001).</span></li><li><b>Student-focused content performs better on every platform,</b><span>with 41% to 80% higher median reach or impressions than other posts.</span></li><li><b>Carousels beat single images,</b><span>with roughly 1.7 to 2.4 times the reach, though part of this may reflect topic.</span></li><li><b>Day of week matters; time of day doesn&#x27;t.</b><span>Monday was the weakest day on all three platforms.</span></li></ol>
+      <table><tr><th>Monthly average</th><th>Jun–Aug</th><th>Sep–Oct</th><th>Change</th></tr><tr><td>Profile impressions</td><td>1,172,318</td><td>298,426</td><td>−75%</td></tr><tr><td>Median reach per post</td><td>969</td><td>871</td><td>−10%</td></tr><tr><td>Feed posts</td><td>15.7</td><td>9.0</td><td>−43%</td></tr><tr><td>Median interactions per post</td><td>49</td><td>66</td><td>+35%</td></tr></table>
+      <p>Reach per post barely moved and interactions rose, so weaker content doesn't explain a 75% drop. The pattern points to ads ending. The real organic change was 43% fewer posts.</p>
+    </section>
+<section>
+      <h2><small>Recommendation</small>What I&#x27;d tell the communications team</h2>
+      <div class="recs"><div class="rec"><span>A</span><h3>Match content to platform</h3><p>Campus life on Instagram; research and outcomes on LinkedIn.</p></div><div class="rec"><span>B</span><h3>Make student stories the core</h3><p>Published as carousels, the strongest combination on every platform.</p></div><div class="rec"><span>C</span><h3>Report paid and organic separately</h3><p>So a change in ad spend is never mistaken for content failing.</p></div></div>
+    </section>
+<section>
+      <h2><small>How I checked it</small>Numbers you can trust, and their limits</h2>
+      <ul class="check"><li>Reran the pipeline and compared every table with the originals.</li><li>Checking the write-up against the charts caught two errors, a wrong &quot;best day&quot; claim and a filter that dropped a matched post; both were fixed.</li></ul>
+      <ul class="check limits"><li>The data is observational: topic, format and timing overlap, so differences show association, not cause.</li><li>There was no ad spend data, so the paid explanation for the Instagram drop is likely, not confirmed.</li><li>P-values are not adjusted for multiple comparisons.</li></ul>
+    </section>
+  </div>
+
+  <div class="next">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <span class="muted">Next project</span>
+    <a class="big" href="flight-delays.html">Where airline delay starts →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Nicolette Mtisi</span><span>Jersey City, NJ</span></div></footer>
+</body>
+</html>

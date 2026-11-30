@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where airline delay starts · Nicolette Mtisi</title>
+<meta name="description" content="Following knock-on delay plane by plane through 7.06M U.S. flights: how much delay starts with the airline, and when it spreads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="mono" href="../index.html">NM</a>
+    <a class="link" href="../index.html#projects">Projects</a>
+    <a class="link" href="../index.html#contact">Contact</a>
+    <a class="btn solid" href="../assets/Resume.pdf">Resume ↓</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <p class="eyebrow">Case study · Aviation operations · 2026</p>
+    <h1>Where airline delay starts, and what an airline controls</h1>
+    <p class="dek">About 45% of delay starts with the airline once knock-on delay is followed back, and morning delays do the most damage.</p>
+    <div class="tags"><span>SQL</span><span>DuckDB</span><span>Python</span><span>pandas</span><span>Tableau</span></div>
+    <div class="cta">
+      <a class="btn solid" href="https://public.tableau.com/app/profile/nicolette.mtisi6362/viz/flight_dashboard_17957504935560/Dashboard">Live dashboard →</a>
+      <a class="btn" href="https://github.com/nic-stack/flight-delay-knock-on">Code on GitHub</a>
+      <a class="btn" href="https://github.com/nic-stack/flight-delay-knock-on/blob/main/docs/brief.md">One-page brief</a>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><b>7.06M</b><span>U.S. flights, 14 airlines, Oct 2025 – Sep 2026</span></div>
+      <div class="tile"><b>45%</b><span>of delay starts with the airline (33% when each flight is counted on its own)</span></div>
+      <div class="tile"><b>3.6×</b><span>more knock-on delay from a morning delay than an evening one</span></div>
+      <div class="tile"><b>56%</b><span>of the knock-on delay from a plane's first flight starts with the airline</span></div>
+    </div>
+
+    <a class="hero-shot" href="https://public.tableau.com/app/profile/nicolette.mtisi6362/viz/flight_dashboard_17957504935560/Dashboard"><img src="../assets/img/flights/dashboard.png" alt="Tableau dashboard showing where U.S. airline delay starts"></a>
+    <p class="caption">The Tableau dashboard. Choose an airline to see its own numbers.</p>
+  </div>
+
+  <div class="read">
+    <section>
+      <h2><small>The question</small>Is "late aircraft" hiding the real cause?</h2>
+      <blockquote>"Our delays keep cascading through the day, and every report just says 'late aircraft'. How much of our delay is actually in our control, and where does it start?"</blockquote>
+      <p class="muted">An illustrative brief from an airline's director of operations. The data is real.</p>
+      <p>Airlines report a cause for every flight that arrives 15 or more minutes late. The largest single label is "late aircraft", 40% of all delay minutes. It's accurate for that flight: the plane arrived late from its previous trip. But it doesn't say why the previous flight was late, which is the part an airline can act on.</p>
+      <div class="define"><b>Knock-on delay</b> is delay passed from one flight to the next on the same plane. When a plane lands late, its next flight often leaves late too.</div>
+    </section>
+
+    <section>
+      <h2><small>The data</small>Every U.S. flight for a year</h2>
+      <p>The Bureau of Transportation Statistics publishes one row per flight for every airline that reports its on-time performance: 7,057,696 flights from October 2025 to September 2026, with tail numbers, times and minutes of delay by cause.</p>
+      <p>Tail numbers make the method possible. Putting each plane's flights in order, the previous flight lands at the next flight's origin <b>98.3%</b> of the time, so a delay can be followed from flight to flight.</p>
+    </section>
+
+    <section>
+      <h2><small>The approach</small>Following each plane through its day</h2>
+      <div class="steps">
+        <div><b>1 · Order</b><p>Line up each plane's flights by departure time in SQL, including across midnight.</p></div>
+        <div><b>2 · Follow back</b><p>Split each flight's "late aircraft" minutes in the same proportions as the previous flight's causes, back to where the chain started.</p></div>
+        <div><b>3 · Check</b><p>Run it forward and backward. Both must account for every one of the 117.3M delay minutes, and they agree exactly.</p></div>
+      </div>
+      <p style="margin-top:1.4rem">When the previous flight was under 15 minutes late, no cause was recorded, so those minutes are labelled "start unknown" rather than guessed.</p>
+    </section>
+
+    <section>
+      <h2><small>What this shows</small>Where delay really starts</h2>
+      <figure>
+        <img src="../assets/img/flights/where_delay_starts.png" alt="Bar chart: the airline's share of delay rises from 33% reported to 45% once knock-on delay is followed back">
+        <figcaption>Share of all delay minutes. Solid = reported by airlines; striped = added once knock-on delay is followed back. *Earlier flight under 15 minutes late, so no cause was filed.</figcaption>
+      </figure>
+      <ol class="findings">
+        <li><b>The airline's share rises from 33% to 45%.</b><span>Of the 40% filed as "late aircraft", about 30% started with the airline, 28% with the air traffic system, 5% with weather, and 37% can't be followed back. If that unknown part split like the rest, the airline's share would be about 52%.</span></li>
+        <li><b>This doesn't contradict the official figures.</b><span>They answer "what made this flight late?" This answers "where did the delay begin?", using the same reported causes.</span></li>
+      </ol>
+      <figure>
+        <img src="../assets/img/flights/knock_on_by_hour.png" alt="Bar chart of knock-on minutes caused by a 15-minute delay, by departure hour, peaking around 10 in the morning">
+        <figcaption>Minutes of knock-on delay that a 15-minute delay causes on the same plane's later flights, by scheduled departure hour. Gold = 7 to 11am.</figcaption>
+      </figure>
+      <ol class="findings" start="3" style="counter-reset: f 2">
+        <li><b>Morning delays spread, evening delays stop.</b><span>A 15-minute delay on an 8am departure causes about 10 more minutes later in the day. At 9pm it's under 1, because the plane usually stops for the night.</span></li>
+        <li><b>The first flight of the day is the most fixable.</b><span>56% of the knock-on delay it causes starts with the airline, against 45% for later flights: crew, maintenance and boarding problems the airline can fix.</span></li>
+        <li><b>Every airline's share rises.</b><span>From Envoy (27%) to Delta (58%), once knock-on delay is followed back.</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><small>A prediction I got wrong</small>Before looking, I guessed evenings at big hubs</h2>
+      <table>
+        <tr><th>My prediction</th><th>Result</th></tr>
+        <tr><td>Carrier delay is the biggest cause an airline controls</td><td>Right, and larger than reported</td></tr>
+        <tr><td>Delay chains start on evening flights</td><td>Mostly wrong</td></tr>
+        <tr><td>…at the biggest hubs</td><td>Partly: they spread delay in line with their size</td></tr>
+      </table>
+      <p class="muted">Evening flights pick up the most new delay, but it rarely spreads. Writing the guess down first made the surprise easy to see.</p>
+    </section>
+
+    <section>
+      <h2><small>Recommendation</small>What I'd tell the director of operations</h2>
+      <div class="recs">
+        <div class="rec"><span>A</span><h3>Protect the first flight of the day</h3><p>Set a daily readiness target for crew, maintenance and boarding. It's the most fixable delay, and it protects the rest of the plane's day.</p></div>
+        <div class="rec"><span>B</span><h3>Buffer mornings, not evenings</h3><p>Add turnaround time to morning rotations first. Evening buffer mostly helps that one flight.</p></div>
+        <div class="rec"><span>C</span><h3>Track delay where it starts</h3><p>Report knock-on delay by its starting cause each month, with the unknown share shown, so progress is visible.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><small>How I checked it</small>Numbers you can trust, and their limits</h2>
+      <ul class="check">
+        <li>Month by month, my on-time rate is within 0.35 points of BTS's published figures, and delay-cause shares within 1.4 points.</li>
+        <li>The five delay causes add up to the arrival delay on all but 159 of 1.6 million late flights.</li>
+        <li>Every delay minute is accounted for after following knock-on delay back, and the forward and backward passes agree.</li>
+        <li>Rerunning the whole pipeline from the raw files gives identical output.</li>
+      </ul>
+      <ul class="check limits">
+        <li>Causes are reported by the airlines themselves.</li>
+        <li>Splitting knock-on delay in proportion to the earlier flight's causes is an assumption.</li>
+        <li>Hawaiian reports only three months, and Spirit eight.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="next">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <span class="muted">Next project</span>
+    <a class="big" href="target.html">Why Target's profit fell while revenue grew →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Nicolette Mtisi</span><span>Jersey City, NJ</span></div></footer>
+</body>
+</html>

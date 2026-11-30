@@ -1,572 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nicolette Mtisi | Data Analyst | SQL, Python, Power BI, Tableau</title>
-  <meta name="description" content="Nicolette Mtisi is a Data Analyst specializing in SQL, Python, Power BI, and Tableau, with experience in dashboards, data pipelines, and predictive modeling. Based in Jersey City, NJ.">
-  <link rel="stylesheet" href="css/main.css" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicolette Mtisi · Data Analyst</title>
+<meta name="description" content="Nicolette Mtisi, data analyst. SQL, Python, Tableau and Power BI projects on real public data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f11; --panel: #17171b; --line: rgba(236,236,238,.10);
+    --ink: #ececee; --muted: #9b9ba5; --acc: #f5b941; --acc-soft: rgba(245,185,65,.12);
+    --serif: "Instrument Serif", Georgia, serif; --sans: "Instrument Sans", -apple-system, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, Menlo, monospace; --wrap: 1150px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(1.2rem, 5vw, 2.5rem); }
+
+  /* header */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 10; background: rgba(15,15,17,.72); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; gap: 1.6rem; height: 64px; }
+  .mono { font-family: var(--serif); font-size: 1.6rem; text-decoration: none; margin-right: auto; }
+  nav a.link { text-decoration: none; color: var(--muted); font-size: .92rem; }
+  nav a.link:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1.05rem; border-radius: 999px; font-size: .92rem; font-weight: 500; text-decoration: none; border: 1px solid var(--line); }
+  .btn.solid { background: var(--acc); color: #17130a; border-color: var(--acc); }
+  .btn:hover { border-color: var(--ink); }
+
+  /* hero */
+  .hero { padding: 150px 0 90px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 3.5rem; align-items: center; }
+  .status { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--acc); background: var(--acc-soft); padding: .35rem .8rem; border-radius: 999px; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3.4rem, 8vw, 6.2rem); line-height: .95; margin: 1.1rem 0 .6rem; letter-spacing: -.01em; }
+  h1 em { color: var(--muted); }
+  .kicker { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin: 0 0 .8rem; }
+  .lead { font-size: 1.15rem; color: var(--ink); max-width: 34rem; margin: 0 0 1.4rem; }
+  .facts { list-style: none; padding: 0; margin: 0 0 2rem; color: var(--muted); font-size: .95rem; }
+  .facts li { padding: .1rem 0; }
+  .facts li::before { content: "— "; color: var(--acc); }
+  .cta { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .portrait { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); }
+
+  .glance { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem 1.7rem; }
+  .glance-h { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .6rem; }
+  .glance a { display: grid; grid-template-columns: 7.2rem 1fr; gap: 1rem; align-items: center; padding: .95rem 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .glance a:hover b { color: var(--ink); }
+  .glance b { font-family: var(--serif); font-weight: 400; font-size: 2.3rem; line-height: 1; color: var(--acc); white-space: nowrap; }
+  .glance span { color: var(--muted); font-size: .9rem; line-height: 1.4; }
+
+  /* statement */
+  .statement { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 90px 0; text-align: center; }
+  .statement p { font-family: var(--serif); font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.12; margin: 0 auto; max-width: 52rem; }
+  .statement p em { color: var(--acc); font-style: italic; }
+
+  /* sections */
+  section.block { padding: 110px 0 40px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1; margin: 0 0 .6rem; }
+  .sub { color: var(--muted); max-width: 40rem; margin: 0 0 3rem; }
+
+  /* projects */
+  .project { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 3rem 0; border-top: 1px solid var(--line); }
+  .project:nth-of-type(even) .shot { order: -1; }
+  .num { font-family: var(--mono); color: var(--muted); font-size: .85rem; }
+  .project h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.05; margin: .4rem 0 .8rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.1rem; }
+  .tags span { font-family: var(--mono); font-size: .75rem; color: var(--muted); border: 1px solid var(--line); padding: .15rem .55rem; border-radius: 6px; }
+  .metric { display: flex; gap: 1rem; align-items: baseline; margin: 0 0 1rem; }
+  .metric b { font-family: var(--serif); font-weight: 400; font-size: 3.2rem; line-height: 1; color: var(--acc); white-space: nowrap; }
+  .metric span { color: var(--ink); font-size: .98rem; line-height: 1.4; }
+  .project p.desc { color: var(--muted); margin: 0 0 1rem; }
+  .source { font-size: .85rem; color: var(--muted); margin: 0 0 1.2rem; }
+  .source::before { content: "✓ "; color: var(--acc); }
+  .links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .links a { text-decoration: none; font-weight: 500; font-size: .95rem; border-bottom: 1px solid var(--acc); padding-bottom: 2px; }
+  .shot { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .shot img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: top center; transition: transform .4s; }
+  .shot.fit img { object-fit: contain; padding: 14px; }
+  .shot.dark { background: var(--panel); }
+  .shot:hover img { transform: scale(1.02); }
+
+  /* approach */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; }
+  .steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.2rem; }
+  .steps span { font-family: var(--mono); color: var(--acc); font-size: .8rem; }
+  .steps h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.15; margin: .5rem 0 .6rem; }
+  .steps p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+
+  /* experience */
+  .timeline { border-left: 1px solid var(--line); margin-left: .4rem; }
+  .role { position: relative; padding: 0 0 2.2rem 2rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem 1.5rem; }
+  .role::before { content: ""; position: absolute; left: -5px; top: .55rem; width: 9px; height: 9px; border-radius: 50%; background: var(--acc); }
+  .role h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; margin: 0; line-height: 1.2; }
+  .role .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: .5rem; }
+  .role .org { color: var(--muted); font-size: .95rem; grid-column: 1 / -1; }
+  .role p { grid-column: 1 / -1; margin: .3rem 0 0; color: var(--ink); font-size: .98rem; }
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+  .edu div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.5rem; }
+  .edu h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin: 0 0 .3rem; line-height: 1.15; }
+  .edu span { color: var(--muted); font-size: .92rem; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.8rem; }
+  .skills div { border-top: 1px solid var(--acc); padding-top: 1rem; }
+  .skills h3 { font-family: var(--mono); font-weight: 400; font-size: .8rem; color: var(--acc); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 .7rem; }
+  .skills p { margin: 0; color: var(--ink); }
+
+  /* contact */
+  .contact { text-align: center; padding: 130px 0 110px; }
+  .contact h2 { font-size: clamp(3rem, 9vw, 6.5rem); }
+  .contact p { color: var(--muted); margin: 0 auto 2rem; max-width: 40rem; }
+  .contact .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 1.6rem 0; color: var(--muted); font-size: .85rem; }
+  footer .wrap { display: flex; justify-content: space-between; }
+
+  @media (max-width: 820px) {
+    nav a.link { display: none; }
+    .hero, .project, .edu { grid-template-columns: 1fr; }
+    .project:nth-of-type(even) .shot { order: 0; }
+    .portrait { max-width: 320px; }
+    .skills { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- NAVIGATION -->
-  <nav class="sticky-nav" id="main-nav">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo">NM.</a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav-right">
-        <a href="#contact" class="btn-hire">Hire Me</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-    <div class="mobile-menu" id="mobile-menu">
-      <ul>
-        <li><a href="#about" class="mobile-link">About</a></li>
-        <li><a href="#experience" class="mobile-link">Experience</a></li>
-        <li><a href="#projects" class="mobile-link">Projects</a></li>
-        <li><a href="#skills" class="mobile-link">Skills</a></li>
-        <li><a href="#contact" class="mobile-link">Contact</a></li>
-        <li><a href="#contact" class="mobile-hire mobile-link">Hire Me</a></li>
-      </ul>
-    </div>
+<header>
+  <nav class="wrap">
+    <a class="mono" href="#top">NM</a>
+    <a class="link" href="#approach">Approach</a>
+    <a class="link" href="#projects">Projects</a>
+    <a class="link" href="#skills">Skills</a>
+    <a class="link" href="#contact">Contact</a>
+    <a class="btn solid" href="assets/Resume.pdf">Resume ↓</a>
   </nav>
+</header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-blob hero-blob-1"></div>
-    <div class="hero-blob hero-blob-2"></div>
-    <div class="hero-content">
-      <div class="hero-avatar">
-        <img src="images/profile.jpeg" alt="Nicolette Mtisi">
-      </div>
-      <div class="hero-badge">
-        <span class="pulse-dot"></span>
-        Open to Opportunities
-      </div>
-      <h1 class="hero-name">
-        <span class="name-solid">Nicolette</span>
-        <span class="name-outline">Mtisi.</span>
-      </h1>
-      <p class="hero-roles">Data Analyst · Data Scientist</p>
-      <p class="hero-bio">From Power BI dashboards to machine learning models, I turn raw data into insights that drive real decisions.</p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">Explore My Work</a>
-        <a href="Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Resume</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-number-row">
-            <span class="stat-number" data-target="15">0</span><span class="stat-plus">+</span>
-          </div>
-          <span class="stat-label">Projects</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <div class="stat-number-row">
-            <span class="stat-number" data-target="3">0</span><span class="stat-plus">+</span>
-          </div>
-          <span class="stat-label">Years Experience</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <div class="stat-number-row">
-            <span class="stat-number" data-target="10">0</span><span class="stat-plus">+</span>
-          </div>
-          <span class="stat-label">Articles Published</span>
-        </div>
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="status">Open to data analyst and BI analyst roles</span>
+      <h1>Nicolette Mtisi<br><em>Data &amp; BI Analyst</em></h1>
+      <p class="kicker">Turning complex data into clear insights and business decisions</p>
+      <p class="lead">I reconcile messy data from different systems and explain what it means. I clean, analyze and visualize data to uncover patterns, measure performance and turn findings into clear recommendations that support decisions.</p>
+      <ul class="facts">
+        <li>Jersey City, NJ</li>
+        <li>M.S. Data Analytics &amp; Visualization, Yeshiva University · Dec 2026</li>
+        <li>SQL · Python · Excel · Power BI · Tableau</li>
+      </ul>
+      <div class="cta">
+        <a class="btn solid" href="#projects">See my work</a>
+        <a class="btn" href="mailto:nicmtisi@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/nicolette-mtisi">LinkedIn</a>
       </div>
     </div>
-    <div class="scroll-indicator">
-      <span class="scroll-text">scroll</span>
-      <i class="fas fa-chevron-down bounce"></i>
+    <aside class="glance">
+      <p class="glance-h">From my projects</p>
+      <a href="projects/flight-delays.html"><b>45%</b><span>of airline delay starts with the airline, once knock-on delay is followed back</span></a>
+      <a href="projects/target.html"><b>$5.06B</b><span>of Target's $5.10B profit drop came from the cost of goods</span></a>
+      <a href="projects/household.html"><b>32.1%</b><span>of U.S. households spend over 30% of income on housing</span></a>
+      <a href="projects/medicare.html"><b>14 → 0</b><span>high-payment flags for Medicare office visits once local costs are removed</span></a>
+    </aside>
+  </div>
+
+  <div class="statement">
+    <div class="wrap"><p>Every project here uses <em>real public data</em>, and every headline number traces back to code you can run.</p></div>
+  </div>
+
+  <section class="block" id="approach">
+    <div class="wrap">
+      <h2>How I work</h2>
+      <p class="sub">The same five steps behind every project on this page.</p>
+      <ol class="steps">
+        <li><span>01</span><h3>Define the business problem</h3><p>Understand the business question, identify the objectives and decide which metrics matter.</p></li>
+        <li><span>02</span><h3>Prepare &amp; clean the data</h3><p>Use SQL, Python and Excel to find inconsistencies and handle missing values. I document assumptions and keep odd values for review instead of deleting them.</p></li>
+        <li><span>03</span><h3>Explore &amp; analyze</h3><p>Investigate trends, patterns and relationships that answer the business question.</p></li>
+        <li><span>04</span><h3>Visualize &amp; communicate</h3><p>Build dashboards and visuals in Power BI and Tableau that make the findings clear.</p></li>
+        <li><span>05</span><h3>Recommend &amp; support decisions</h3><p>Turn findings into actions that support the business. I also state what the data cannot show.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section-warm-white">
-    <div class="section-inner">
-      <div class="section-label">
-        <span class="label-line"></span>ABOUT ME
-      </div>
-      <h2 class="section-heading">Who I Am</h2>
-      <div class="about-grid">
-        <div class="about-left fade-in">
-          <p class="about-bio">I am a Data Analyst and Data Scientist with hands-on experience in SQL, business intelligence, data engineering, and machine learning. Currently completing my MS in Data Analytics and Visualization at Yeshiva University's Katz School of Science and Health, I specialize in turning complex data into clear decisions through predictive modeling, interactive dashboards, and data storytelling. I have worked across insurtech, energy, and academia, delivering insights that drive measurable outcomes.</p>
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">Five business questions, answered end to end: framing, cleaning, analysis, validation and a recommendation.</p>
+
+      <article class="project">
+        <div>
+          <span class="num">01</span>
+          <h3><a href="projects/flight-delays.html" style="text-decoration:none">Where airline delay starts</a></h3>
+          <div class="tags"><span>SQL</span><span>DuckDB</span><span>Python</span><span>Tableau</span></div>
+          <div class="metric"><b>45%</b><span>of delay starts with the airline once knock-on delay is followed back (33% when each flight is counted on its own)</span></div>
+          <p class="desc">Followed every plane through its day across 7.06M U.S. flights. Morning delays cause 3.6× more knock-on delay than evening ones, so the fix is the first flight of the day.</p>
+          <p class="source">BTS on-time data, Oct 2025 – Sep 2026 · within 0.35 pts of published figures</p>
+          <div class="links"><a href="projects/flight-delays.html">Read the case study →</a><a href="https://public.tableau.com/app/profile/nicolette.mtisi6362/viz/flight_dashboard_17957504935560/Dashboard">Live dashboard →</a><a href="https://github.com/nic-stack/flight-delay-knock-on">GitHub →</a></div>
         </div>
-      </div>
+        <a class="shot dark" href="https://public.tableau.com/app/profile/nicolette.mtisi6362/viz/flight_dashboard_17957504935560/Dashboard"><img src="assets/img/flights.png" alt="Tableau dashboard of where U.S. airline delay starts"></a>
+      </article>
+
+      <article class="project">
+        <div>
+          <span class="num">02</span>
+          <h3><a href="projects/target.html" style="text-decoration:none">Why Target's profit fell while revenue grew</a></h3>
+          <div class="tags"><span>Python</span><span>pandas</span><span>SEC filings</span><span>Business brief</span></div>
+          <div class="metric"><b>−57%</b><span>operating income in fiscal 2022; the cost-of-goods rate explains $5.06B of the $5.10B drop</span></div>
+          <p class="desc">Compared Target with Walmart and Kohl's quarter by quarter and wrote a one-page brief for the CEO with three evidence-tied actions.</p>
+          <p class="source">SEC filings, BLS and Census data · matches Target's 10-K exactly</p>
+          <div class="links"><a href="projects/target.html">Read the case study →</a><a href="https://github.com/nic-stack/target-margin-analysis/blob/main/docs/brief.pdf">One-page brief →</a><a href="https://github.com/nic-stack/target-margin-analysis">GitHub →</a></div>
+        </div>
+        <a class="shot dark" href="projects/target.html"><img src="assets/img/target.png" alt="Chart of Target inventory growth against sales growth"></a>
+      </article>
+
+      <article class="project">
+        <div>
+          <span class="num">03</span>
+          <h3><a href="projects/medicare.html" style="text-decoration:none">Where Medicare pays more for the same procedure</a></h3>
+          <div class="tags"><span>SQL</span><span>dbt</span><span>DuckDB</span><span>Tableau</span></div>
+          <div class="metric"><b>14 → 0</b><span>high-payment flags for office visits once local costs are adjusted for; imaging keeps 9 of 13</span></div>
+          <p class="desc">A tested dbt pipeline over 9.78M rows of CMS data. Imaging gaps largely reflect what was billed, so plans should split bill types before comparing states.</p>
+          <p class="source">CMS 2024 data · 19 automated data tests</p>
+          <div class="links"><a href="projects/medicare.html">Read the case study →</a><a href="https://public.tableau.com/views/medicare_dashboard/Dashboard">Live dashboard →</a><a href="https://github.com/nic-stack/medicare-payment-variation">GitHub →</a></div>
+        </div>
+        <a class="shot dark" href="https://public.tableau.com/views/medicare_dashboard/Dashboard"><img src="assets/img/medicare.png" alt="Tableau dashboard of Medicare payment variation by state"></a>
+      </article>
+
+      <article class="project">
+        <div>
+          <span class="num">04</span>
+          <h3><a href="projects/household.html" style="text-decoration:none">Which U.S. households are financially stretched</a></h3>
+          <div class="tags"><span>SQL</span><span>Python</span><span>Survey weights</span><span>Statistics</span></div>
+          <div class="metric"><b>32.1%</b><span>of U.S. households (42.2M) spend more than 30% of income on housing; 53.5% of renters</span></div>
+          <p class="desc">Combined four 2023 BLS survey files to estimate who is squeezed by housing costs, using survey weights and 95% intervals, with every figure cross-checked in SQL and pandas.</p>
+          <p class="source">BLS Consumer Expenditure Survey 2023 · SQL and pandas cross-checked</p>
+          <div class="links"><a href="projects/household.html">Read the case study →</a><a href="https://github.com/nic-stack/household-financial-strain-2023">GitHub →</a></div>
+        </div>
+        <a class="shot dark" href="projects/household.html"><img src="assets/img/household.png" alt="Chart of housing cost burden by household group"></a>
+      </article>
+
+      <article class="project">
+        <div>
+          <span class="num">05</span>
+          <h3><a href="projects/social.html" style="text-decoration:none">What works on Instagram, LinkedIn and Facebook</a></h3>
+          <div class="tags"><span>Python</span><span>SciPy</span><span>Statistical tests</span><span>Dashboard</span></div>
+          <div class="metric"><b>86%</b><span>of matched posts earned a higher interaction rate on LinkedIn, while Instagram reached more people</span></div>
+          <p class="desc">Analyzed 1,053 posts from accounts I managed, comparing the same post across platforms, and showed a 75% Instagram "drop" was likely ads ending, not weaker content.</p>
+          <p class="source">Real account data, anonymized · Wilcoxon and Kruskal-Wallis tests</p>
+          <div class="links"><a href="projects/social.html">Read the case study →</a><a href="https://nic-stack.github.io/social-media-analysis/">Interactive dashboard →</a><a href="https://github.com/nic-stack/social-media-analysis">GitHub →</a></div>
+        </div>
+        <a class="shot fit" href="https://nic-stack.github.io/social-media-analysis/"><img src="assets/img/social.png" alt="Chart comparing the same posts on Instagram and LinkedIn"></a>
+      </article>
     </div>
   </section>
 
-  <!-- EXPERIENCE AND EDUCATION -->
-  <section id="experience" class="section-cream">
-    <div class="section-inner">
-      <div class="section-label">
-        <span class="label-line"></span>CAREER JOURNEY
-      </div>
-      <h2 class="section-heading">Experience and Education</h2>
-      <div class="exp-edu-grid">
-
-        <!-- Work Experience -->
-        <div class="exp-col fade-in">
-          <h3 class="col-heading">
-            <span class="col-icon-wrap"><i class="fas fa-briefcase"></i></span>
-            Work Experience
-          </h3>
-          <div class="timeline">
-
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="tl-badge">Internship</span>
-                <span class="tl-date">Jan 2026 to May 2026</span>
-              </div>
-              <h4 class="tl-title">Data and Operations Analyst Intern</h4>
-              <p class="tl-company">SnapRefund</p>
-              <p class="tl-location"><i class="fas fa-map-marker-alt"></i> Philadelphia, PA · Remote</p>
-              <ul class="tl-bullets">
-                <li>Cut manual payment processing time by 20% for carriers and TPAs by streamlining billing workflows, based on SQL and Excel analysis of 1,000+ monthly insurance transactions across ClaimsSnap and AgentSnap</li>
-                <li>Identified operational bottlenecks in insurance agency workflows and reported transaction metrics to leadership to support data-driven decisions</li>
-                <li>Wrote SEO-optimized industry articles published on SnapRefund's website and shared on LinkedIn, increasing organic discovery of the platform and contributing to a 15% increase in platform adoption</li>
-              </ul>
-              <div class="tl-pills">
-                <span>SQL</span><span>Excel</span><span>Data Analysis</span><span>SEO</span>
-              </div>
-            </div>
-
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="tl-badge">Part-time</span>
-                <span class="tl-date">Oct 2025 to Present</span>
-              </div>
-              <h4 class="tl-title">Graduate Assistant</h4>
-              <p class="tl-company">Katz School of Science and Health</p>
-              <p class="tl-location"><i class="fas fa-map-marker-alt"></i> New York, NY</p>
-              <ul class="tl-bullets">
-                <li>Analyzed engagement metrics across platforms for 10,000+ followers using Vista Social analytics, optimizing content strategy to increase reach by 20%</li>
-                <li>Built Power BI reports for the communications team summarizing content and campaign results to guide content planning</li>
-                <li>Researched and compiled schools in Excel to expand the recruitment outreach database, supporting master's, MBA and undergraduate recruitment, including domestic students</li>
-                <li>Conducted qualitative research, synthesizing student interviews into 15+ narratives that drove targeted engagement</li>
-              </ul>
-              <div class="tl-pills">
-                <span>Power BI</span><span>Excel</span><span>Analytics</span><span>Communications</span>
-              </div>
-            </div>
-
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="tl-badge">Part-time</span>
-                <span class="tl-date">Jan 2024 to Dec 2024</span>
-              </div>
-              <h4 class="tl-title">Data Analyst</h4>
-              <p class="tl-company">VEETNIC Enterprises</p>
-              <p class="tl-location"><i class="fas fa-map-marker-alt"></i> Hwange, Zimbabwe</p>
-              <ul class="tl-bullets">
-                <li>Conducted market basket analysis, identifying product combinations for 30,000+ monthly transactions, increasing sales by 8%</li>
-                <li>Maintained sales databases, streamlining data entry for 30,000 monthly transactions, reducing errors by 15%</li>
-                <li>Created sales and inventory reports using Power BI and Excel, improving decision-making speed by 20%</li>
-              </ul>
-              <div class="tl-pills">
-                <span>Market Basket Analysis</span><span>Inventory Analysis</span><span>Power BI</span><span>Excel</span>
-              </div>
-            </div>
-
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="tl-badge">Self-employed</span>
-                <span class="tl-date">Aug 2021 to Dec 2024</span>
-              </div>
-              <h4 class="tl-title">Founder | Sales &amp; Customer Analytics</h4>
-              <p class="tl-company">Nicole's Treats</p>
-              <p class="tl-location"><i class="fas fa-map-marker-alt"></i> Harare, Zimbabwe</p>
-              <ul class="tl-bullets">
-                <li>Analyzed sales and customer data using Python and Excel, optimizing pricing strategies for 50+ products and increasing revenue by 12%</li>
-                <li>Designed Tableau visualizations for 500+ monthly transactions, boosting product development efficiency by 25%</li>
-                <li>Leveraged data insights to acquire 300 new customers and increase engagement by 20%</li>
-              </ul>
-              <div class="tl-pills">
-                <span>Python</span><span>Tableau</span><span>Excel</span><span>Data Analysis</span>
-              </div>
-            </div>
-
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="tl-badge">Internship</span>
-                <span class="tl-date">Aug 2022 to Aug 2023</span>
-              </div>
-              <h4 class="tl-title">Data Analyst Intern</h4>
-              <p class="tl-company">Zimbabwe Power Company (ZPC)</p>
-              <p class="tl-location"><i class="fas fa-map-marker-alt"></i> Hwange, Zimbabwe</p>
-              <ul class="tl-bullets">
-                <li>Cleaned and structured 10,000+ records, boosting reporting accuracy by 25%</li>
-                <li>Developed dashboards in Excel and Tableau for 5 operational units</li>
-                <li>Delivered insights that reduced fuel waste by 10%, saving $70,000 annually</li>
-              </ul>
-              <div class="tl-pills">
-                <span>Python</span><span>Tableau</span><span>Excel</span><span>Data Cleaning</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Education -->
-        <div class="edu-col fade-in">
-          <h3 class="col-heading">
-            <span class="col-icon-wrap"><i class="fas fa-graduation-cap"></i></span>
-            Education
-          </h3>
-          <div class="edu-cards">
-
-            <div class="edu-card">
-              <div class="edu-badge-circle">YU</div>
-              <div class="edu-content">
-                <h4>MS, Data Analytics and Visualization</h4>
-                <p class="edu-school">Yeshiva University, Katz School</p>
-                <p class="edu-date">Jan 2025 to Dec 2026</p>
-                <div class="tl-pills">
-                  <span>Python</span><span>SQL</span><span>Machine Learning</span><span>NLP</span><span>Data Visualization</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="edu-card">
-              <div class="edu-badge-circle">UZ</div>
-              <div class="edu-content">
-                <h4>BSc (Hons) in Data Science and Informatics</h4>
-                <p class="edu-school">University of Zimbabwe</p>
-                <p class="edu-date">Graduated Aug 2024</p>
-                <div class="tl-pills">
-                  <span>Statistics</span><span>Data Modeling</span><span>Python</span><span>Research</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">The tools behind the projects above.</p>
+      <div class="skills">
+        <div><h3>Analysis</h3><p>SQL, Python (pandas, NumPy, SciPy), statistics, survey weighting, Excel</p></div>
+        <div><h3>Visualization</h3><p>Tableau, Power BI (DAX), Looker Studio, Matplotlib</p></div>
+        <div><h3>Data engineering</h3><p>dbt, DuckDB, PostgreSQL, data modeling, data testing</p></div>
+        <div><h3>Machine learning</h3><p>scikit-learn, XGBoost, classification and regression, NLP (fine-tuned a DistilBERT sentiment model)</p></div>
+        <div><h3>AI tools</h3><p>Claude and ChatGPT for coding and analysis, with every output checked against the data. Familiar with how LLMs and retrieval-augmented generation (RAG) work</p></div>
+        <div><h3>Communication</h3><p>One-page briefs, dashboards, recommendations for non-technical readers</p></div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects" class="section-warm-white">
-    <div class="section-inner">
-      <div class="section-label">
-        <span class="label-line"></span>PORTFOLIO
-      </div>
-      <h2 class="section-heading">Featured Projects</h2>
-
-      <div class="filter-tabs">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="power-bi">BI and Dashboards</button>
-        <button class="filter-btn" data-filter="nlp-ai">NLP and AI</button>
-        <button class="filter-btn" data-filter="machine-learning">Machine Learning</button>
-        <button class="filter-btn" data-filter="data-engineering">Data Engineering</button>
-      </div>
-
-      <div class="projects-grid">
-        <div class="project-card fade-in" data-category="power-bi">
-          <div class="project-thumb"><img src="images/thumbs/insurance-profitability.jpg" alt="Insurance Profitability Explorer Power BI dashboard" loading="lazy"></div>
-          <div class="project-card-top">
-            <span class="project-category">BUSINESS INTELLIGENCE</span>
-            <div class="project-icon-links">
-              <a href="images/policies.png" target="_blank" rel="noopener noreferrer" title="View Dashboard"><i class="fas fa-chart-bar"></i></a>
-              <a href="https://medium.com/@nicmtisi/from-data-to-decisions-building-the-insurance-profitability-explorer-ace71889e691" target="_blank" rel="noopener noreferrer" title="Read Article"><i class="fab fa-medium"></i></a>
-            </div>
-          </div>
-          <h3 class="project-title">Insurance Profitability Explorer</h3>
-          <p class="project-desc">Interactive Power BI dashboard analyzing profitability across products, underwriter performance, and sales channels using simulated insurance data built for strategic decision making.</p>
-          <p class="project-meta">2025 · Personal Project</p>
-          <div class="project-pills">
-            <span>Power BI</span><span>DAX</span><span>Data Modeling</span><span>Business Intelligence</span>
-          </div>
-        </div>
-
-        <div class="project-card fade-in" data-category="power-bi">
-          <div class="project-thumb"><img src="images/thumbs/adventure-works.jpg" alt="Adventure Works Power BI sales dashboard" loading="lazy"></div>
-          <div class="project-card-top">
-            <span class="project-category">BUSINESS INTELLIGENCE</span>
-            <div class="project-icon-links">
-              <a href="images/Adventureworks.jpg" target="_blank" rel="noopener noreferrer" title="View Dashboard"><i class="fas fa-chart-bar"></i></a>
-              <a href="https://medium.com/@nicmtisi/turning-data-into-insight-a-power-bi-sales-dashboard-for-adventure-works-649573d5d8ff" target="_blank" rel="noopener noreferrer" title="Read Article"><i class="fab fa-medium"></i></a>
-            </div>
-          </div>
-          <h3 class="project-title">Power BI Sales Dashboard, Adventure Works</h3>
-          <p class="project-desc">End-to-end sales performance dashboard transforming raw transactional data into interactive executive-level visuals and KPI tracking for Adventure Works.</p>
-          <p class="project-meta">2024 · Personal Project</p>
-          <div class="project-pills">
-            <span>Power BI</span><span>DAX</span><span>Excel</span><span>Data Modeling</span>
-          </div>
-        </div>
-
-        <div class="project-card fade-in" data-category="data-engineering">
-          <div class="project-thumb"><img src="images/thumbs/medicare-payment-variation.jpg" alt="Tableau dashboard comparing Medicare payments across states" loading="lazy"></div>
-          <div class="project-card-top">
-            <span class="project-category">DATA ENGINEERING</span>
-            <div class="project-icon-links">
-              <a href="https://github.com/nic-stack/medicare-payment-variation" target="_blank" rel="noopener noreferrer" title="View on GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://public.tableau.com/views/medicare_dashboard/Dashboard" target="_blank" rel="noopener noreferrer" title="Live Dashboard"><i class="fas fa-external-link-alt"></i></a>
-            </div>
-          </div>
-          <h3 class="project-title">Medicare Payment Variation</h3>
-          <p class="project-desc">dbt + DuckDB pipeline on 9.78M rows of 2024 CMS data with 19 data tests. Finds that state gaps in office-visit payments are mostly local cost, while imaging gaps largely reflect what was billed.</p>
-          <p class="project-meta">2026 · Personal Project</p>
-          <div class="project-pills">
-            <span>dbt</span><span>DuckDB</span><span>SQL</span><span>Tableau</span><span>Data Modeling</span>
-          </div>
-        </div>
-
-        <div class="project-card fade-in" data-category="data-engineering">
-          <div class="project-thumb"><img src="images/thumbs/veetnic-market-basket.jpg" alt="Bar chart of the top product pairs by lift from the VEETNIC market basket analysis" loading="lazy"></div>
-          <div class="project-card-top">
-            <span class="project-category">SALES ANALYTICS</span>
-            <div class="project-icon-links">
-              <a href="https://github.com/nic-stack/veetnic-market-basket-analysis" target="_blank" rel="noopener noreferrer" title="View on GitHub"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-          <h3 class="project-title">VEETNIC Market Basket and Sales Analysis</h3>
-          <p class="project-desc">SQL pipeline that reconciles sales exports from two POS systems, measures revenue and margin, and finds products bought together using support, confidence and lift. Rebuilt on synthetic data from my VEETNIC analyst role.</p>
-          <p class="project-meta">2026 · Work Project Recreation</p>
-          <div class="project-pills">
-            <span>SQL</span><span>Python</span><span>Excel</span><span>Market Basket Analysis</span><span>Data Cleaning</span>
-          </div>
-        </div>
-
-        <div class="project-card fade-in" data-category="power-bi">
-          <div class="project-thumb"><img src="images/thumbs/flight-delay-knock-on.jpg" alt="Tableau dashboard of where U.S. airline delay starts" loading="lazy"></div>
-          <div class="project-card-top">
-            <span class="project-category">BUSINESS INTELLIGENCE</span>
-            <div class="project-icon-links">
-              <a href="https://github.com/nic-stack/flight-delay-knock-on" target="_blank" rel="noopener noreferrer" title="View on GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://public.tableau.com/app/profile/nicolette.mtisi6362/viz/flight_dashboard_17957504935560/Dashboard" target="_blank" rel="noopener noreferrer" title="Live Dashboard"><i class="fas fa-external-link-alt"></i></a>
-            </div>
-          </div>
-          <h3 class="project-title">Where Airline Delay Starts</h3>
-          <p class="project-desc">Follows knock-on delay plane by plane through 7.06M U.S. flights (BTS 2025-26). About 45% of delay starts with the airline (33% when each flight is counted alone), and morning delays spread most.</p>
-          <p class="project-meta">2026 · Personal Project</p>
-          <div class="project-pills">
-            <span>SQL</span><span>DuckDB</span><span>Python</span><span>Tableau</span>
-          </div>
-        </div>
-
-        <div class="project-card fade-in" data-category="data-engineering">
-          <div class="project-thumb"><img src="images/thumbs/chronic-disease.jpg" alt="Entity-relationship diagram of the chronic disease database" loading="lazy"></div>
-          <div class="project-card-top">
-            <span class="project-category">DATA ENGINEERING</span>
-            <div class="project-icon-links">
-              <a href="https://github.com/nic-stack/Chronic-disease-analytics" target="_blank" rel="noopener noreferrer" title="View on GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://medium.com/@nicmtisi/chronic-care-analytics-revolutionizing-urban-health-with-data-d34cb11726d7" target="_blank" rel="noopener noreferrer" title="Read Article"><i class="fab fa-medium"></i></a>
-            </div>
-          </div>
-          <h3 class="project-title">Chronic Disease Analytics System</h3>
-          <p class="project-desc">Transformed OLTP health records into a full OLAP data warehouse using PostgreSQL and ETL pipelines to surface actionable chronic disease insights for urban health management.</p>
-          <p class="project-meta">2024 · Personal Project</p>
-          <div class="project-pills">
-            <span>PostgreSQL</span><span>ETL</span><span>Data Warehousing</span><span>SQL</span>
-          </div>
-        </div>
-
-        <div class="project-card fade-in" data-category="machine-learning">
-          <div class="project-thumb"><img src="images/thumbs/data-science-portfolio.jpg" alt="Income distribution chart from the household financial vulnerability capstone" loading="lazy"></div>
-          <div class="project-card-top">
-            <span class="project-category">MACHINE LEARNING</span>
-            <div class="project-icon-links">
-              <a href="https://github.com/nic-stack/DAV6150-Data-Science-Portfolio" target="_blank" rel="noopener noreferrer" title="View on GitHub"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-          <h3 class="project-title">Data Science Portfolio: 11 ML Projects</h3>
-          <p class="project-desc">Eleven end-to-end projects, from data cleaning and regression to random forests, XGBoost, and neural networks. Capstone: predicting household financial vulnerability from BLS survey data (PR-AUC 0.95, spending R² 0.97).</p>
-          <p class="project-meta">2025 · Graduate Coursework (Team Projects)</p>
-          <div class="project-pills">
-            <span>Python</span><span>Scikit-learn</span><span>XGBoost</span><span>TensorFlow</span><span>Clustering</span>
-          </div>
-        </div>
-
-        <div class="project-card fade-in" data-category="machine-learning">
-          <div class="project-thumb"><img src="images/thumbs/predictive-maintenance.jpg" alt="Predictive maintenance concept diagram" loading="lazy"></div>
-          <div class="project-card-top">
-            <span class="project-category">MACHINE LEARNING</span>
-            <div class="project-icon-links">
-              <a href="https://github.com/nic-stack/predictive-maintenance" target="_blank" rel="noopener noreferrer" title="View on GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://medium.com/@nicmtisi/enhancing-predictive-maintenance-through-machine-learning-a-comprehensive-survey-on-ensemble-d6dc0ed5898c" target="_blank" rel="noopener noreferrer" title="Read Article"><i class="fab fa-medium"></i></a>
-            </div>
-          </div>
-          <h3 class="project-title">Predictive Maintenance for Machinery</h3>
-          <p class="project-desc">Machine learning model predicting equipment failures from sensor data comparing six algorithms and a stacking ensemble (98.5% accuracy, 88% failure precision) to reduce downtime and maintenance costs.</p>
-          <p class="project-meta">2024 · Personal Project</p>
-          <div class="project-pills">
-            <span>Python</span><span>Scikit-learn</span><span>Predictive Modeling</span><span>ML</span>
-          </div>
-        </div>
-
-        <div class="project-card fade-in" data-category="nlp-ai">
-          <div class="project-thumb"><img src="images/thumbs/tweet-sentiment.jpg" alt="Confusion matrix for the airline tweet sentiment classifier" loading="lazy"></div>
-          <div class="project-card-top">
-            <span class="project-category">NLP AND AI</span>
-            <div class="project-icon-links">
-              <a href="https://github.com/nic-stack/Twitter-Sentiment-Analysis" target="_blank" rel="noopener noreferrer" title="View on GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://huggingface.co/Nicolettem/bert-sentiment-nic" target="_blank" rel="noopener noreferrer" title="View on Hugging Face"><i class="fas fa-external-link-alt"></i></a>
-              <a href="https://huggingface.co/spaces/Nicolettem/bert_sentiment_demo" target="_blank" rel="noopener noreferrer" title="Live Demo"><i class="fas fa-play-circle"></i></a>
-              <a href="https://medium.com/gopenai/building-a-bert-based-sentiment-classifier-for-airline-tweets-my-step-by-step-journey-52bd079c0454" target="_blank" rel="noopener noreferrer" title="Read Article"><i class="fab fa-medium"></i></a>
-            </div>
-          </div>
-          <h3 class="project-title">Airline Tweet Sentiment Analysis: NLTK to DistilBERT</h3>
-          <p class="project-desc">Classified airline customer tweets as positive, neutral, or negative, first with NLTK, TF-IDF, and Logistic Regression (80% accuracy), then by fine-tuning DistilBERT and deploying it as a live Gradio demo on Hugging Face.</p>
-          <p class="project-meta">2024 to 2025 · Personal Project</p>
-          <div class="project-pills">
-            <span>NLP</span><span>NLTK</span><span>DistilBERT</span><span>Hugging Face</span><span>Python</span>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="projects-footer">
-        <a href="https://github.com/nic-stack" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View All Projects on GitHub</a>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let's talk</h2>
+      <p>I'm completing an M.S. in Data Analytics and Visualization at Yeshiva University (December 2026). I'm looking for data analyst and BI roles where I can find out why numbers move, and explain it in a way people can use.</p>
+      <div class="cta">
+        <a class="btn solid" href="mailto:nicmtisi@gmail.com">nicmtisi@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/nicolette-mtisi">LinkedIn</a>
+        <a class="btn" href="https://github.com/nic-stack">GitHub</a>
+        <a class="btn" href="https://public.tableau.com/app/profile/nicolette.mtisi6362">Tableau Public</a>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- SKILLS -->
-  <section id="skills" class="section-espresso">
-    <div class="section-inner">
-      <div class="section-label section-label-light">
-        <span class="label-line label-line-light"></span>EXPERTISE
-      </div>
-      <h2 class="section-heading section-heading-light">Skills and Technologies</h2>
-      <div class="skills-grid">
-
-        <div class="skill-card fade-in">
-          <div class="skill-cat-header">
-            <span class="skill-dot dot-rust"></span>LANGUAGES
-          </div>
-          <div class="skill-pills-dark">
-            <span>Python</span><span>SQL</span><span>R</span><span>PostgreSQL</span>
-          </div>
-        </div>
-
-        <div class="skill-card fade-in">
-          <div class="skill-cat-header">
-            <span class="skill-dot dot-blush"></span>DATA TOOLS
-          </div>
-          <div class="skill-pills-dark">
-            <span>Power BI</span><span>Tableau</span><span>Excel</span><span>DAX</span><span>Looker Studio</span>
-          </div>
-        </div>
-
-        <div class="skill-card fade-in">
-          <div class="skill-cat-header">
-            <span class="skill-dot dot-sage"></span>MACHINE LEARNING
-          </div>
-          <div class="skill-pills-dark">
-            <span>Scikit-learn</span><span>XGBoost</span><span>Statsmodels</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span>
-          </div>
-        </div>
-
-        <div class="skill-card fade-in">
-          <div class="skill-cat-header">
-            <span class="skill-dot dot-taupe"></span>NLP AND AI
-          </div>
-          <div class="skill-pills-dark">
-            <span>DistilBERT</span><span>Hugging Face</span><span>Gradio</span><span>LLMs</span><span>RAG</span><span>OpenAI</span>
-          </div>
-        </div>
-
-        <div class="skill-card fade-in">
-          <div class="skill-cat-header">
-            <span class="skill-dot dot-rust"></span>DATA ENGINEERING
-          </div>
-          <div class="skill-pills-dark">
-            <span>dbt</span><span>DuckDB</span><span>ETL</span><span>Data Warehousing</span><span>Data Modeling</span><span>OLAP</span>
-          </div>
-        </div>
-
-        <div class="skill-card fade-in">
-          <div class="skill-cat-header">
-            <span class="skill-dot dot-blush"></span>BUSINESS INTELLIGENCE
-          </div>
-          <div class="skill-pills-dark">
-            <span>Dashboards</span><span>Customer Insights</span><span>KPI Reporting</span><span>BI Strategy</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="section-cream">
-    <div class="section-inner">
-      <div class="section-label section-label-center">
-        <span class="label-line"></span>GET IN TOUCH<span class="label-line"></span>
-      </div>
-      <h2 class="section-heading contact-heading">Let's Work Together</h2>
-      <p class="contact-sub">I am actively seeking data analytics, data science, and business intelligence roles. If you have a project or opportunity that could use my skills, I would love to connect.</p>
-
-      <div class="contact-cards">
-        <div class="contact-card fade-in">
-          <i class="fab fa-linkedin contact-icon"></i>
-          <span class="contact-card-label">LINKEDIN</span>
-          <a href="https://www.linkedin.com/in/nicolette-mtisi" target="_blank" rel="noopener noreferrer" class="contact-card-value">/in/nicolette-mtisi</a>
-        </div>
-        <div class="contact-card fade-in">
-          <i class="fas fa-envelope contact-icon"></i>
-          <span class="contact-card-label">EMAIL</span>
-          <a href="mailto:nicmtisi@gmail.com" class="contact-card-value">nicmtisi@gmail.com</a>
-        </div>
-        <div class="contact-card fade-in">
-          <i class="fab fa-github contact-icon"></i>
-          <span class="contact-card-label">GITHUB</span>
-          <a href="https://github.com/nic-stack" target="_blank" rel="noopener noreferrer" class="contact-card-value">nic-stack</a>
-        </div>
-        <div class="contact-card fade-in">
-          <i class="fas fa-map-marker-alt contact-icon"></i>
-          <span class="contact-card-label">LOCATION</span>
-          <span class="contact-card-value-plain">Jersey City, NJ</span>
-        </div>
-      </div>
-
-      <div class="contact-form-wrap fade-in">
-        <h3>Send a Message</h3>
-        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="b8cd2946-9c78-439d-95f2-562fc60b9e42">
-          <input type="hidden" name="subject" value="New message from Nicolette's Portfolio">
-          <input type="checkbox" name="botcheck" class="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="fullName">Full Name</label>
-              <input type="text" id="fullName" name="name" placeholder="Your Name" required>
-            </div>
-            <div class="form-group">
-              <label for="emailAddress">Email Address</label>
-              <input type="email" id="emailAddress" name="email" placeholder="your@email.com" required>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell me about your project or opportunity..." rows="5" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-        </form>
-      </div>
-
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 Nicolette Mtisi. Built with intention.</p>
-  </footer>
-
-  <button id="backToTopBtn" title="Back to top"><i class="fas fa-arrow-up"></i></button>
-
-  <script src="script.js"></script>
+<footer><div class="wrap"><span>© 2026 Nicolette Mtisi</span><span>Jersey City, NJ</span></div></footer>
 </body>
 </html>

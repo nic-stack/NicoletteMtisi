@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Medicare pays more for the same procedure · Nicolette Mtisi</title>
+<meta name="description" content="For office visits, state payment gaps are mostly local cost. For imaging they aren&#x27;t, and much of what remains reflects what was billed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="mono" href="../index.html">NM</a>
+    <a class="link" href="../index.html#projects">Projects</a>
+    <a class="link" href="../index.html#contact">Contact</a>
+    <a class="btn solid" href="../assets/Resume.pdf">Resume ↓</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <p class="eyebrow">Case study · Healthcare analytics · 2026</p>
+    <h1>Where Medicare pays more for the same procedure</h1>
+    <p class="dek">For office visits, state payment gaps are mostly local cost. For imaging they aren&#x27;t, and much of what remains reflects what was billed.</p>
+    <div class="tags"><span>SQL</span><span>dbt</span><span>DuckDB</span><span>Python</span><span>Tableau</span></div>
+    <div class="cta">
+      <a class="btn solid" href="https://public.tableau.com/views/medicare_dashboard/Dashboard">Live dashboard →</a>
+      <a class="btn" href="https://github.com/nic-stack/medicare-payment-variation">Code on GitHub</a>
+      <a class="btn" href="https://github.com/nic-stack/medicare-payment-variation/blob/main/docs/brief.md">One-page brief</a>
+      </div>
+
+    <div class="tiles"><div class="tile"><b>9.78M</b><span>rows of 2024 CMS data processed by a tested dbt pipeline</span></div><div class="tile"><b>14 → 0</b><span>high-payment flags for office visits once local cost is removed</span></div><div class="tile"><b>13 → 9</b><span>high-payment flags for imaging: most remain</span></div><div class="tile"><b>19</b><span>automated data tests, all passing</span></div></div>
+
+    <a class="hero-shot light" href="https://public.tableau.com/views/medicare_dashboard/Dashboard"><img src="../assets/img/medicare/dashboard.png" alt="Tableau dashboard of Medicare payment variation by state"></a>
+    <p class="caption">The Tableau dashboard. Pick a procedure and switch between actual and adjusted payment.</p>
+  </div>
+
+  <div class="read">
+    <section>
+      <h2><small>The question</small>Is a state expensive, or just expensive to work in?</h2>
+      <blockquote>We compare Medicare payments across states. How do we avoid mistaking local costs for high prices?</blockquote>
+      <p class="muted">An illustrative brief from a health plan's analytics manager. The data is real.</p>
+      <p>Medicare deliberately pays more where it costs more to run a practice. CMS also publishes each payment with those geographic adjustments removed. Comparing the two shows how much of a state's gap is local cost.</p>
+    </section>
+<section>
+      <h2><small>The data</small>Three CMS files for 2024</h2>
+      <p>The provider-level file (9.78M rows, 1.73M kept for ten common procedures in the 50 states and DC), CMS's published state averages, and a procedure summary that shows what each imaging bill covered.</p>
+      <div class="define"><b>A flag</b> is a state paying 10% or more above the national average for a procedure.</div>
+    </section>
+<section>
+      <h2><small>The approach</small>A tested pipeline, then one question at a time</h2>
+      <div class="steps"><div><b>1 · Model</b><p>dbt and DuckDB turn the raw files into a star schema: one fact table and provider, procedure and geography tables.</p></div><div><b>2 · Test</b><p>19 data tests check keys, relationships and business rules, including that provider totals never exceed CMS&#x27;s state totals.</p></div><div><b>3 · Explain</b><p>Measure how much states vary before and after local cost adjustment, then test what explains the gap that&#x27;s left.</p></div></div>
+    </section>
+<section>
+      <h2><small>What this shows</small>Visits are local cost; imaging is what was billed</h2>
+      <figure><img src="../assets/img/medicare/spread.png" alt="Chart of how much state payments vary before and after local cost adjustment, by procedure"><figcaption>How much state averages vary (non-facility). Gray = actual payment, white or gold = after local cost adjustment. Imaging in gold.</figcaption></figure>
+      <ol class="findings" style="counter-reset: f 0"><li><b>For visits, high-payment states are high because of local cost.</b><span>Alaska pays 21% above average for an established patient visit, and 3% below once local cost is removed. All 14 visit flags disappear.</span></li><li><b>Imaging keeps most of its gap.</b><span>Spread stays at 13.2% for chest X-rays and 10.0% for heart ultrasounds after adjustment.</span></li><li><b>Much of that is what was billed.</b><span>A bill can cover the scan, the doctor&#x27;s reading, or both. Partial bills are 55% of non-facility chest X-rays and 20% of heart ultrasounds, and pay much less.</span></li><li><b>An explanation that failed:</b><span>radiologists&#x27; share of imaging didn&#x27;t explain the gap (r = −0.12 and −0.28), which is what sent me to the billing data.</span></li></ol>
+    </section>
+<section>
+      <h2><small>Recommendation</small>What I&#x27;d tell the health plan</h2>
+      <div class="recs"><div class="rec"><span>A</span><h3>Flag visits on the adjusted amount</h3><p>Raw averages raise 14 visit flags that disappear once local cost is removed.</p></div><div class="rec"><span>B</span><h3>Split bill types before comparing imaging</h3><p>Comparing only full-service bills outside hospitals cuts the spread from 19.3% to 10.8% for chest X-rays.</p></div><div class="rec"><span>C</span><h3>Don&#x27;t set rates with the adjusted amount</h3><p>It removes real local costs. Use it to compare places, and local Medicare rates when pricing.</p></div></div>
+    </section>
+<section>
+      <h2><small>How I checked it</small>Numbers you can trust, and their limits</h2>
+      <ul class="check"><li>Two CMS files agree on non-facility imaging services to 99.5% and 99.8%; the build fails if the gap passes 1%.</li><li>Provider totals never exceed CMS&#x27;s published state totals. The provider file holds 92–99.7% of published services, as CMS hides rows with 10 or fewer patients.</li><li>19 data tests cover keys, relationships, allowed values and payment ranges.</li></ul>
+      <ul class="check limits"><li>The data shows that providers bill imaging in parts, not why.</li><li>Payments exclude the patient&#x27;s share, and Medicare Advantage isn&#x27;t included.</li><li>Differences in payment don&#x27;t show that any state is overpaid.</li></ul>
+    </section>
+  </div>
+
+  <div class="next">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <span class="muted">Next project</span>
+    <a class="big" href="household.html">Which U.S. households are financially stretched →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Nicolette Mtisi</span><span>Jersey City, NJ</span></div></footer>
+</body>
+</html>
